@@ -1,6 +1,8 @@
 import turtle as trtl
 import random as rand
 
+# -------------------------------------
+# Config
 
 dot_size = 5
 rows = 25
@@ -13,8 +15,12 @@ dot_drawer.speed(0)
 dot_drawer.penup()
 dot_drawer.hideturtle()
 dot_drawer.screen.tracer(0, 0) #stops animation
+# -------------------------------------
 
-for row in range(rows): #draw grid by rows
+# -------------------------------------
+# Draw the grid by rows
+
+for row in range(rows):
     grid_row = []
     y = start_y - row * (dot_size * 2)
     for col in range(cols):
@@ -26,6 +32,12 @@ for row in range(rows): #draw grid by rows
 dot_drawer.screen.update()  # Update the screen once after all dots are drawn
 dot_drawer.speed(10) #we want to see it being drawn
 dot_drawer.screen.tracer(1, 0) #this re-enables animation
+
+# -------------------------------------
+
+
+# -------------------------------------
+# Select and change a random dot
 
 # Use a separate turtle for stamping (faster than dot)
 stamp_turtle = trtl.Turtle()
@@ -48,6 +60,7 @@ for i in range(4000):
     stamp_turtle.goto(selected_x, selected_y)
     stamp_turtle.shapesize(new_dot_size / 20.0)  # shapesize is diameter/20
     stamp_turtle.stamp()
+# -------------------------------------
 
 
 wn = trtl.Screen()
